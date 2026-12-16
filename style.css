@@ -1,0 +1,497 @@
+/* =========================
+   1. VARIÁVEIS E BASE
+========================= */
+
+:root {
+    --vinho-escuro: #571321;
+    --vinho-principal: #8f1d2d;
+    --vinho-titulo: #7d192b;
+    --vinho-subtitulo: #a13b4b;
+    --creme-fundo: #f8f3ed;
+    --creme-destaque: #f0dcd1;
+    --rosa-claro: #f0b7ad;
+    --texto-principal: #512b31;
+    --texto-suave: #6f474e;
+    --branco: #ffffff;
+    --borda-suave: #eadfd7;
+    --sombra-card: 0 10px 30px rgba(87, 19, 33, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: var(--creme-fundo);
+    color: var(--texto-principal);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* =========================
+   2. CABEÇALHO ESTILO CANVA
+========================= */
+
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(87, 19, 33, 0.96);
+    backdrop-filter: blur(8px);
+    color: var(--branco);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topo-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.marca {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 800;
+    color: var(--branco);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+.menu a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.25s;
+}
+
+.menu a:hover {
+    color: var(--rosa-claro);
+}
+
+.menu .menu-destaque {
+    background-color: var(--vinho-principal);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.menu .menu-destaque:hover {
+    background-color: var(--branco);
+    color: var(--vinho-escuro);
+}
+
+/* =========================
+   3. CONTAINER E CARDS
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1140px;
+    margin: 36px auto 56px;
+    padding: 0 24px;
+}
+
+.card {
+    background-color: var(--branco);
+    border: 1px solid var(--borda-suave);
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra-card);
+    scroll-margin-top: 88px;
+}
+
+.destaque-suave {
+    background-color: var(--creme-destaque);
+}
+
+.tag {
+    display: inline-block;
+    background-color: #f9e6e2;
+    color: var(--vinho-principal);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   4. TIPOGRAFIA E LISTAS
+========================= */
+
+h2 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--vinho-titulo);
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--vinho-subtitulo);
+    font-size: clamp(18px, 2vw, 21px);
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+p,
+li {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+strong {
+    color: var(--vinho-principal);
+}
+
+ul {
+    margin-left: 22px;
+    margin-top: 8px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* =========================
+   5. HERO E GRIDS
+========================= */
+
+.hero {
+    background: linear-gradient(135deg, #f5e2d8 0%, #fbf5f1 100%);
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.hero h2 {
+    font-size: clamp(32px, 4vw, 44px);
+}
+
+.acoes-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-primario,
+.btn-secundario {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    transition: 0.25s;
+}
+
+.btn-primario {
+    background-color: var(--vinho-principal);
+    color: var(--branco);
+}
+
+.btn-primario:hover {
+    background-color: var(--vinho-escuro);
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background-color: var(--branco);
+    color: var(--vinho-principal);
+    border: 1px solid #d9b8b2;
+}
+
+.btn-secundario:hover {
+    border-color: var(--vinho-principal);
+    transform: translateY(-2px);
+}
+
+.destaques-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 26px;
+}
+
+.mini-card {
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--borda-suave);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.mini-card strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.mini-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.45;
+}
+
+.grid-duplo {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.lista-topicos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 22px 0 26px;
+}
+
+.topico-box {
+    background-color: #fdfaf7;
+    border: 1px solid var(--borda-suave);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.topico-box h3 {
+    margin-top: 0;
+}
+
+.aviso-box {
+    background-color: #fdf1ee;
+    border-left: 4px solid var(--vinho-principal);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 20px;
+}
+
+.aviso-box p {
+    margin-bottom: 0;
+}
+
+/* =========================
+   6. IMAGENS E LEGENDAS
+========================= */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+.midia-lateral {
+    margin: 0;
+    text-align: center;
+}
+
+.midia-lateral img {
+    width: 100%;
+    max-height: 410px;
+    object-fit: cover;
+    box-shadow: 0 8px 22px rgba(87, 19, 33, 0.12);
+}
+
+.midia-centro {
+    margin: 24px auto 8px;
+    max-width: 720px;
+    text-align: center;
+}
+
+.midia-centro img {
+    width: 100%;
+    box-shadow: 0 8px 22px rgba(87, 19, 33, 0.08);
+}
+
+figcaption {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* =========================
+   7. FAQ, CTA E HEMOCENTROS
+========================= */
+
+#duvidas h3 {
+    border-bottom: 1px solid var(--borda-suave);
+    padding-bottom: 8px;
+}
+
+.cta-final {
+    text-align: center;
+    background: linear-gradient(135deg, #fff8f5 0%, #f7e6de 100%);
+}
+
+.cta-final .btn-primario {
+    margin-top: 10px;
+}
+
+.hemocentros-box {
+    text-align: center;
+}
+
+button,
+input {
+    font: inherit;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+#hemocentros button {
+    background-color: var(--vinho-principal);
+    color: var(--branco);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 8px 6px;
+    transition: 0.25s;
+}
+
+#hemocentros button:hover {
+    background-color: var(--vinho-escuro);
+    transform: translateY(-2px);
+}
+
+.pesquisa-cidade {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pesquisa-cidade input {
+    padding: 12px 16px;
+    width: 270px;
+    border: 1px solid #d6c5bc;
+    border-radius: 999px;
+    color: var(--texto-principal);
+    background-color: var(--branco);
+}
+
+#mensagem-localizacao {
+    margin-top: 14px;
+    color: var(--vinho-principal);
+    font-weight: 700;
+}
+
+/* =========================
+   8. RODAPÉ
+========================= */
+
+footer {
+    background-color: var(--vinho-escuro);
+    color: var(--branco);
+    text-align: center;
+    padding: 32px 20px;
+}
+
+footer p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+footer strong {
+    color: var(--rosa-claro);
+}
+
+/* =========================
+   9. RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
+    .hero,
+    .grid-duplo {
+        grid-template-columns: 1fr;
+    }
+
+    .destaques-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .topo-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    main {
+        margin: 22px auto 40px;
+        padding: 0 16px;
+    }
+
+    .card {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .lista-topicos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .acoes-hero,
+    .pesquisa-cidade {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-primario,
+    .btn-secundario,
+    .pesquisa-cidade input,
+    #hemocentros button {
+        width: 100%;
+        margin: 0;
+    }
+}
